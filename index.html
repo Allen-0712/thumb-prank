@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>👍 Loading...</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+#typing{
+font-size:40px;
+margin-top:30vh;
+}
+
+button{
+margin-top:30px;
+font-size:24px;
+padding:15px 30px;
+border:none;
+border-radius:10px;
+background:#00c3ff;
+color:white;
+cursor:pointer;
+display:none;
+}
+
+.emoji{
+position:absolute;
+font-size:35px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{transform:translateY(-100px);}
+to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="typing">正在生成 👍...</div>
+
+<button onclick="copyThumbs()" id="copyBtn">
+複製 👍×500
+</button>
+
+<script>
+
+let thumbs="👍".repeat(500);
+
+let i=0;
+
+function typeEffect(){
+if(i<100){
+document.getElementById("typing").innerText="👍".repeat(i);
+i++;
+setTimeout(typeEffect,20);
+}
+else{
+document.getElementById("typing").innerText="👍 × 500 完成";
+document.getElementById("copyBtn").style.display="inline-block";
+}
+}
+
+typeEffect();
+
+function copyThumbs(){
+navigator.clipboard.writeText(thumbs);
+alert("👍×500 已複製！");
+}
+
+for(let i=0;i<80;i++){
+let e=document.createElement("div");
+e.className="emoji";
+e.innerText="👍";
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(e);
+}
+
+if(navigator.vibrate){
+navigator.vibrate([200,100,200]);
+}
+
+</script>
+
+</body>
+</html>
